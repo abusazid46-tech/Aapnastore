@@ -1,0 +1,32 @@
+# Aapnastore - Apache / LiteSpeed Configuration for Hostinger
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Forward Authorization header for Bearer token REST API (/api/v1/)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    # Block direct HTTP access to internal directories
+    RewriteRule ^(includes|data|mobile)/ - [F,L]
+</IfModule>
+
+# Protect SQLite Database, configs, scripts and sensitive files
+<FilesMatch "\.(sqlite|sqlite3|db|sql|log|md|sh|env)$">
+    Require all denied
+</FilesMatch>
+
+<Files "config.production.php">
+    Require all denied
+</Files>
+
+# Block access to hidden files (.git, .env, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Ensure PHP scripts execute properly
+<IfModule mod_mime.c>
+    AddType application/x-httpd-php .php
+    AddDefaultCharset UTF-8
+</IfModule>
