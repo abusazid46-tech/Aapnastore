@@ -1,10 +1,10 @@
 <?php
 /**
  * Aapnastore - Commission-Based Multi-Vendor Marketplace & SaaS Configuration
+ *
+ * Production deployments (e.g. Hostinger) should provide a gitignored
+ * `config.production.php` file or environment variables (`AAPNASTORE_*`).
  */
-
-$reqHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
-$isHostingerProd = ($reqHost === 'apnastore.jajaborai.cloud' || $reqHost === 'www.apnastore.jajaborai.cloud');
 
 if (!getenv('AAPNASTORE_DB_DRIVER') && file_exists(__DIR__ . '/config.production.php')) {
     require_once __DIR__ . '/config.production.php';
@@ -12,19 +12,19 @@ if (!getenv('AAPNASTORE_DB_DRIVER') && file_exists(__DIR__ . '/config.production
 
 if (!defined('APP_NAME')) define('APP_NAME', 'Aapnastore');
 if (!defined('APP_VERSION')) define('APP_VERSION', '2.0.0');
-if (!defined('BASE_DOMAIN')) define('BASE_DOMAIN', getenv('AAPNASTORE_BASE_DOMAIN') ?: ($isHostingerProd ? 'apnastore.jajaborai.cloud' : 'aapnastore.in'));
+if (!defined('BASE_DOMAIN')) define('BASE_DOMAIN', getenv('AAPNASTORE_BASE_DOMAIN') ?: 'aapnastore.in');
 if (!defined('APP_DEBUG')) define('APP_DEBUG', (getenv('AAPNASTORE_DEBUG') ?: '0') === '1');
-if (!defined('APP_SECRET')) define('APP_SECRET', getenv('AAPNASTORE_APP_SECRET') ?: 'Aapnastore_Prod_HMAC_9f4c82b1e7d3a509_2026!');
+if (!defined('APP_SECRET')) define('APP_SECRET', getenv('AAPNASTORE_APP_SECRET') ?: 'change_me_in_production');
 
 // Database driver: 'sqlite' locally, or 'mysql' for Hostinger / production
-if (!defined('DB_DRIVER')) define('DB_DRIVER', getenv('AAPNASTORE_DB_DRIVER') ?: ($isHostingerProd ? 'mysql' : 'sqlite'));
+if (!defined('DB_DRIVER')) define('DB_DRIVER', getenv('AAPNASTORE_DB_DRIVER') ?: 'sqlite');
 if (!defined('DB_FILE')) define('DB_FILE', getenv('AAPNASTORE_DB_FILE') ?: (__DIR__ . '/data/aapnastore.sqlite'));
 
-// Hostinger MySQL Settings (apnastore.jajaborai.cloud)
-if (!defined('DB_HOST')) define('DB_HOST', getenv('AAPNASTORE_DB_HOST') ?: ($isHostingerProd ? 'localhost' : '127.0.0.1'));
-if (!defined('DB_NAME')) define('DB_NAME', getenv('AAPNASTORE_DB_NAME') ?: ($isHostingerProd ? 'u967105144_apnastore' : 'aapnastore_db'));
-if (!defined('DB_USER')) define('DB_USER', getenv('AAPNASTORE_DB_USER') ?: ($isHostingerProd ? 'u967105144_apnastore' : 'root'));
-if (!defined('DB_PASS')) define('DB_PASS', getenv('AAPNASTORE_DB_PASS') ?: ($isHostingerProd ? 'Jajabor@786' : ''));
+// MySQL Settings (configure via config.production.php or AAPNASTORE_DB_* env vars)
+if (!defined('DB_HOST')) define('DB_HOST', getenv('AAPNASTORE_DB_HOST') ?: '127.0.0.1');
+if (!defined('DB_NAME')) define('DB_NAME', getenv('AAPNASTORE_DB_NAME') ?: 'aapnastore_db');
+if (!defined('DB_USER')) define('DB_USER', getenv('AAPNASTORE_DB_USER') ?: 'root');
+if (!defined('DB_PASS')) define('DB_PASS', getenv('AAPNASTORE_DB_PASS') ?: '');
 if (!defined('DB_PORT')) define('DB_PORT', (int)(getenv('AAPNASTORE_DB_PORT') ?: 3306));
 
 // Session & Revenue Model (Commission-Based SaaS — Zero Setup / Zero Yearly Fee)
